@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Stylish Calculator</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial;
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #000000);
+  background-size: 400% 400%;
+  animation: bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove {
+  0% { background-position: left; }
+  100% { background-position: right; }
+}
+
+/* Glass effect */
+.calculator {
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.05);
+  border-radius: 25px;
+  padding: 20px;
+  width: 320px;
+  box-shadow: 0 0 25px rgba(0,255,255,0.2);
+}
+
+/* Display */
+.display {
+  width: 100%;
+  height: 60px;
+  border-radius: 15px;
+  border: none;
+  padding: 10px;
+  font-size: 22px;
+  color: white;
+  background: rgba(0,0,0,0.5);
+  margin-bottom: 15px;
+  text-align: right;
+}
+
+/* Buttons */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  height: 55px;
+  border: none;
+  border-radius: 15px;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  transition: 0.2s;
+}
+
+/* 3D press effect */
+button:active {
+  transform: scale(0.9);
+  box-shadow: inset 0 0 10px black;
+}
+
+/* Neon hover */
+button:hover {
+  box-shadow: 0 0 10px cyan, 0 0 20px cyan;
+}
+
+/* Operators color */
+.operator { background: rgba(255,165,0,0.8); }
+.equal { background: rgba(0,255,150,0.8); grid-column: span 2; }
+.func { background: rgba(0,150,255,0.8); }
+
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <input id="display" class="display">
+
+  <div class="buttons">
+    <button onclick="clearDisplay()">AC</button>
+    <button onclick="backspace()">⌫</button>
+    <button onclick="add('(')">(</button>
+    <button onclick="add(')')">)</button>
+
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button class="operator" onclick="opColor('*'); add('*')">×</button>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button class="operator" onclick="opColor('-'); add('-')">−</button>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button class="operator" onclick="opColor('+'); add('+')">+</button>
+
+    <button onclick="add('0')">0</button>
+    <button onclick="add('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+
+    <button class="func" onclick="add('√(')">√</button>
+    <button class="func" onclick="add('π')">π</button>
+    <button class="func" onclick="add('log(')">log</button>
+    <button class="func" onclick="add('sin(')">sin</button>
+
+    <button class="func" onclick="add('cos(')">cos</button>
+    <button class="func" onclick="add('tan(')">tan</button>
+  </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+/* Sounds */
+function playSound(){
+  let audio = new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3");
+  audio.play();
+}
+
+function add(val){
+  display.value += val;
+  playSound();
+}
+
+function clearDisplay(){
+  display.value="";
+}
+
+function backspace(){
+  display.value = display.value.slice(0,-1);
+}
+
+/* Color change based on operation */
+function opColor(op){
+  if(op=='+') document.body.style.background="linear-gradient(#00b09b,#96c93d)";
+  if(op=='-') document.body.style.background="linear-gradient(#ff416c,#ff4b2b)";
+  if(op=='*') document.body.style.background="linear-gradient(#2193b0,#6dd5ed)";
+}
+
+/* Calculate */
+function calculate(){
+  let exp = display.value
+    .replace(/√/g,"Math.sqrt")
+    .replace(/π/g,"Math.PI")
+    .replace(/log/g,"Math.log10")
+    .replace(/sin/g,"Math.sin")
+    .replace(/cos/g,"Math.cos")
+    .replace(/tan/g,"Math.tan");
+
+  try{
+    display.value = eval(exp);
+
+    /* particle effect (simple glow flash) */
+    document.body.style.boxShadow="0 0 50px lime";
+    setTimeout(()=>document.body.style.boxShadow="none",300);
+
+  }catch{
+    display.value="Error";
+  }
+}
+</script>
+
+</body>
+</html>
